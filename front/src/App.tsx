@@ -6,12 +6,17 @@ import { ToDoMemoBox } from "./component/ToDoMemoBox";
 import { Phase } from "./types/type";
 
 import "./App.css";
+import Header, { Settings } from "./component/Header";
 
 function App() {
-  const WORK_DURATION = 25 * 60;
+  const WORK_DURATION = 1
   const BREAK_DURATION = 5 * 60;
 
   const timerRef = useRef<PomodoroTimerHandle>(null);
+  const settingsRef = useRef<Settings>({
+    name: "デフォルト",
+    volume: 50,
+  });
 
   const [seconds, setSeconds] = useState(0);
   const [phase, setPhase] = useState<Phase>("work-before");
@@ -37,6 +42,10 @@ function App() {
     setIsRunning(false);
   };
 
+  const setVolume = (volume: number) => {
+    timerRef.current?.setVolume(volume/100);
+  };
+
   useEffect(() => {
     if (Notification.permission !== "granted") {
       Notification.requestPermission();
@@ -48,6 +57,7 @@ function App() {
 
   return (
     <>
+      <Header settingsRef={settingsRef} setVolume={setVolume} />
       <HourglassTimer />
       <PomodoroTimer
         ref={timerRef}

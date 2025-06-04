@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useImperativeHandle, useRef, useState, forwardRef } from "react";
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  forwardRef,
+} from "react";
 import { useTimer } from "../hooks/useTimer";
 import { Phase } from "../types/type";
 
@@ -9,6 +16,7 @@ export type PomodoroTimerHandle = {
   pauseTimer: () => void;
   resetTimer: () => void;
   stopAlarm: () => void;
+  setVolume: (volume: number) => void;
 };
 
 const delayTime = 200;
@@ -21,7 +29,10 @@ type PomodoroTimerProps = {
   onPhaseChange?: (phase: Phase) => void;
 };
 
-export const PomodoroTimer = forwardRef<PomodoroTimerHandle, PomodoroTimerProps>(
+export const PomodoroTimer = forwardRef<
+  PomodoroTimerHandle,
+  PomodoroTimerProps
+>(
   (
     {
       workDuration = 25 * 60,
@@ -33,7 +44,8 @@ export const PomodoroTimer = forwardRef<PomodoroTimerHandle, PomodoroTimerProps>
     ref
   ) => {
     const [phase, setPhase] = useState<Phase>("work-before");
-    const { secondsLeft, isRunning, start, pause, reset } = useTimer(workDuration);
+    const { secondsLeft, isRunning, start, pause, reset } =
+      useTimer(workDuration);
 
     const audioRef = useRef<HTMLAudioElement>(new Audio(notificationSound));
 
@@ -128,6 +140,9 @@ export const PomodoroTimer = forwardRef<PomodoroTimerHandle, PomodoroTimerProps>
       stopAlarm() {
         audioRef.current.pause();
         audioRef.current.currentTime = 0;
+      },
+      setVolume(newVolume: number) {
+        audioRef.current.volume = newVolume;
       },
     }));
 
