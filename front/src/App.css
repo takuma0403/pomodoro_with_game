@@ -4,3 +4,9 @@
   padding: 2rem;
   text-align: center;
 }
+
+/* 休憩中にToDo欄が消えても、砂時計やタイマーの位置を動かさない */
+.todo-area {
+  display: flow-root;
+  min-height: 112px;
+}

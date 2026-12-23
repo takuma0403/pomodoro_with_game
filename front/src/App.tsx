@@ -76,7 +76,9 @@ function App() {
         onPause={handlePause}
         onReset={handleReset}
       />
-      <ToDoMemoBox phase={phase} />
+      <div className="todo-area">
+        <ToDoMemoBox phase={phase} />
+      </div>
     </>
   );
 }
