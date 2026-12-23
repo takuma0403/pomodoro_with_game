@@ -5,4 +5,11 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: '/',
   plugins: [react()],
+  resolve: {
+    alias: {
+      'react-dotgame': '/vendor/react-dotgame/src/index.ts',
+    },
+    // サブモジュール側にnode_modulesがあっても、Reactを二重に読み込まない
+    dedupe: ['react', 'react-dom'],
+  },
 })

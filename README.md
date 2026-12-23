@@ -18,7 +18,9 @@
   frontend
 
   1. リポジトリのクローン  
-    <pre> ``` git clone git@github.com:takuma0403/pomodoro_with_game.git ``` </pre>
+    <pre> ``` git clone --recurse-submodules git@github.com:takuma0403/pomodoro_with_game.git ``` </pre>
+     クローン済みの場合は、サブモジュール（react-dotgame）を取得する  
+    <pre> ``` git submodule update --init ``` </pre>
   2. ディレクトリ移動  
     <pre> ``` cd front ``` </pre>
   3. node_modules 構築  

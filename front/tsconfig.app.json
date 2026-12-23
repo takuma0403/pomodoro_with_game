@@ -9,6 +9,9 @@
 
     /* Bundler mode */
     "moduleResolution": "bundler",
+    "paths": {
+      "react-dotgame": ["./vendor/react-dotgame/src/index.ts"]
+    },
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "moduleDetection": "force",
@@ -17,8 +20,7 @@
 
     /* Linting */
     "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
+    // 未使用の変数はESLintで検出する（ここで有効にすると、サブモジュールのコードもエラーになる）
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
