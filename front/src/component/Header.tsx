@@ -1,18 +1,14 @@
-import React, { useState, RefObject } from 'react';
+import React, { useState } from 'react';
 import SettingsModal from './SettingsModal';
+import { Settings } from '../types/type';
 import '../styles/Header.css';
 
-export interface Settings {
-  name: string;
-  volume: number;
-}
-
 interface HeaderProps {
-  settingsRef: RefObject<Settings>;
-  setVolume: (volume: number) => void;
+  settings: Settings;
+  onVolumeChange: (volume: number) => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ settingsRef, setVolume }) => {
+const Header: React.FC<HeaderProps> = ({ settings, onVolumeChange }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleOpenModal = () => setIsModalOpen(true);
@@ -24,15 +20,10 @@ const Header: React.FC<HeaderProps> = ({ settingsRef, setVolume }) => {
       <button className="settings-button" onClick={handleOpenModal}>
         ⚙
       </button>
-      {isModalOpen && settingsRef.current && (
+      {isModalOpen && (
         <SettingsModal
-          initialSettings={settingsRef.current}
-          onVolumeChange={(v) => {
-            if (settingsRef.current) {
-              settingsRef.current.volume = v;
-            }
-            setVolume(v);
-          }}
+          settings={settings}
+          onVolumeChange={onVolumeChange}
           onClose={handleCloseModal}
         />
       )}

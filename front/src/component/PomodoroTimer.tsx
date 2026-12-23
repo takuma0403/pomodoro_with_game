@@ -8,6 +8,7 @@ import {
 } from "react";
 import { useTimer } from "../hooks/useTimer";
 import { Phase } from "../types/type";
+import { showNotification } from "../utils/notification";
 
 import notificationSound from "../assets/iwashiro_May_Be_A_Battle.mp3";
 
@@ -16,7 +17,6 @@ export type PomodoroTimerHandle = {
   pauseTimer: () => void;
   resetTimer: () => void;
   stopAlarm: () => void;
-  setVolume: (volume: number) => void;
 };
 
 const delayTime = 200;
@@ -55,12 +55,6 @@ export const PomodoroTimer = forwardRef<
       audioRef.current.volume = volume;
     }, [volume]);
 
-    const showNotification = (title: string, body: string) => {
-      if (Notification.permission === "granted") {
-        new Notification(title, { body });
-      }
-    };
-
     const getPhaseLabel = useCallback(() => {
       switch (phase) {
         case "work-before":
@@ -84,7 +78,9 @@ export const PomodoroTimer = forwardRef<
 
         if (phase === "work-running") {
           showNotification("作業終了", "Let's Play a Game !!");
-          audioRef.current.play();
+          audioRef.current.play().catch((error) => {
+            console.warn("アラームを再生できませんでした", error);
+          });
         } else if (phase === "break-running") {
           showNotification("休憩終了", "You Should Work Now !!");
         }
@@ -140,9 +136,6 @@ export const PomodoroTimer = forwardRef<
       stopAlarm() {
         audioRef.current.pause();
         audioRef.current.currentTime = 0;
-      },
-      setVolume(newVolume: number) {
-        audioRef.current.volume = newVolume;
       },
     }));
 

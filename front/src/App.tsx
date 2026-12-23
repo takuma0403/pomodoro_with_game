@@ -1,28 +1,30 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import { HourglassTimer } from "./component/Hourglass";
 import { PomodoroTimer, PomodoroTimerHandle } from "./component/PomodoroTimer";
 import { PomodoroController } from "./component/PomodoroController";
 import { ToDoMemoBox } from "./component/ToDoMemoBox";
-import { Phase } from "./types/type";
+import { Phase, Settings } from "./types/type";
+import { requestNotificationPermission } from "./utils/notification";
+import { clampVolume, loadSettings, saveSettings } from "./utils/settings";
 
 import "./App.css";
-import Header, { Settings } from "./component/Header";
+import Header from "./component/Header";
 
 function App() {
-  const WORK_DURATION = 1
+  const WORK_DURATION = 25 * 60
   const BREAK_DURATION = 5 * 60;
 
   const timerRef = useRef<PomodoroTimerHandle>(null);
-  const settingsRef = useRef<Settings>({
-    name: "デフォルト",
-    volume: 50,
-  });
 
+  const [settings, setSettings] = useState<Settings>(loadSettings);
   const [seconds, setSeconds] = useState(0);
   const [phase, setPhase] = useState<Phase>("work-before");
   const [isRunning, setIsRunning] = useState(false);
 
   const handleStart = () => {
+    // ユーザー操作中でないと、許可画面を出さないブラウザがある
+    requestNotificationPermission();
+
     timerRef.current?.startTimer();
     setIsRunning(true);
 
@@ -42,22 +44,18 @@ function App() {
     setIsRunning(false);
   };
 
-  const setVolume = (volume: number) => {
-    timerRef.current?.setVolume(volume/100);
+  const handleVolumeChange = (volume: number) => {
+    const newSettings = { ...settings, volume: clampVolume(volume) };
+    setSettings(newSettings);
+    saveSettings(newSettings);
   };
-
-  useEffect(() => {
-    if (Notification.permission !== "granted") {
-      Notification.requestPermission();
-    }
-  }, []);
 
   console.log("残り", seconds, "秒");
   console.log("now", phase);
 
   return (
     <>
-      <Header settingsRef={settingsRef} setVolume={setVolume} />
+      <Header settings={settings} onVolumeChange={handleVolumeChange} />
       <HourglassTimer />
       <PomodoroTimer
         ref={timerRef}
@@ -65,7 +63,7 @@ function App() {
         breakDuration={BREAK_DURATION}
         onSecondsChange={setSeconds}
         onPhaseChange={setPhase}
-        volume={0.5}
+        volume={settings.volume / 100}
       />
       <PomodoroController
         phase={phase}

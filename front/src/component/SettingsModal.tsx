@@ -1,24 +1,20 @@
-import React, { useState } from "react";
+import React from "react";
 import "../styles/Header.css";
-import { Settings } from "./Header";
+import { Settings } from "../types/type";
 
 interface SettingsModalProps {
-  initialSettings: Settings;
+  settings: Settings;
   onVolumeChange: (volume: number) => void;
   onClose: () => void;
 }
 
 const SettingsModal: React.FC<SettingsModalProps> = ({
-  initialSettings,
+  settings,
   onVolumeChange,
   onClose,
 }) => {
-  const [volume, setVolume] = useState(initialSettings.volume);
-
   const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newVolume = Number(e.target.value);
-    setVolume(newVolume);
-    onVolumeChange(newVolume);
+    onVolumeChange(Number(e.target.value));
   };
 
   return (
@@ -33,13 +29,13 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
         <div className="modal-content">
           <label>
             <div className="volume-control">
-              BGM:
+              アラーム:
               <input
                 type="range"
                 name="volume"
                 min="0"
                 max="100"
-                value={volume}
+                value={settings.volume}
                 onChange={handleVolumeChange}
               />
               <input
@@ -47,7 +43,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                 name="volume"
                 min="0"
                 max="100"
-                value={volume}
+                value={settings.volume}
                 onChange={handleVolumeChange}
                 style={{ width: "60px" }}
               />
