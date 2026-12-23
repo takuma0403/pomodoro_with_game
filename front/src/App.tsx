@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { HourglassTimer } from "./component/Hourglass";
+import { Monitor } from "./component/Monitor";
 import { PomodoroTimer, PomodoroTimerHandle } from "./component/PomodoroTimer";
 import { PomodoroController } from "./component/PomodoroController";
 import { ToDoMemoBox } from "./component/ToDoMemoBox";
@@ -11,7 +11,7 @@ import "./App.css";
 import Header from "./component/Header";
 
 function App() {
-  const WORK_DURATION = 25 * 60
+  const WORK_DURATION = 25 * 60;
   const BREAK_DURATION = 5 * 60;
 
   const timerRef = useRef<PomodoroTimerHandle>(null);
@@ -56,7 +56,11 @@ function App() {
   return (
     <>
       <Header settings={settings} onVolumeChange={handleVolumeChange} />
-      <HourglassTimer />
+      <Monitor
+        phase={phase}
+        isRunning={isRunning}
+        workRemainingRatio={seconds / WORK_DURATION}
+      />
       <PomodoroTimer
         ref={timerRef}
         workDuration={WORK_DURATION}
