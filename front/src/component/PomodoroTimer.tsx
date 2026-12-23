@@ -1,6 +1,14 @@
-import { useCallback, useEffect, useImperativeHandle, useRef, useState, forwardRef } from "react";
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  forwardRef,
+} from "react";
 import { useTimer } from "../hooks/useTimer";
 import { Phase } from "../types/type";
+import { showNotification } from "../utils/notification";
 
 import notificationSound from "../assets/iwashiro_May_Be_A_Battle.mp3";
 
@@ -21,7 +29,10 @@ type PomodoroTimerProps = {
   onPhaseChange?: (phase: Phase) => void;
 };
 
-export const PomodoroTimer = forwardRef<PomodoroTimerHandle, PomodoroTimerProps>(
+export const PomodoroTimer = forwardRef<
+  PomodoroTimerHandle,
+  PomodoroTimerProps
+>(
   (
     {
       workDuration = 25 * 60,
@@ -33,7 +44,8 @@ export const PomodoroTimer = forwardRef<PomodoroTimerHandle, PomodoroTimerProps>
     ref
   ) => {
     const [phase, setPhase] = useState<Phase>("work-before");
-    const { secondsLeft, isRunning, start, pause, reset } = useTimer(workDuration);
+    const { secondsLeft, isRunning, start, pause, reset } =
+      useTimer(workDuration);
 
     const audioRef = useRef<HTMLAudioElement>(new Audio(notificationSound));
 
@@ -42,12 +54,6 @@ export const PomodoroTimer = forwardRef<PomodoroTimerHandle, PomodoroTimerProps>
       audioRef.current.loop = true;
       audioRef.current.volume = volume;
     }, [volume]);
-
-    const showNotification = (title: string, body: string) => {
-      if (Notification.permission === "granted") {
-        new Notification(title, { body });
-      }
-    };
 
     const getPhaseLabel = useCallback(() => {
       switch (phase) {
@@ -72,7 +78,9 @@ export const PomodoroTimer = forwardRef<PomodoroTimerHandle, PomodoroTimerProps>
 
         if (phase === "work-running") {
           showNotification("作業終了", "Let's Play a Game !!");
-          audioRef.current.play();
+          audioRef.current.play().catch((error) => {
+            console.warn("アラームを再生できませんでした", error);
+          });
         } else if (phase === "break-running") {
           showNotification("休憩終了", "You Should Work Now !!");
         }
