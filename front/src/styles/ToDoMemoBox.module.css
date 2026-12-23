@@ -29,6 +29,7 @@
   border: none;
   outline: none;
   background: transparent;
+  color: var(--color-text);
 
   font-size: 14px;
   font-family: "DotGothic16", sans-serif;

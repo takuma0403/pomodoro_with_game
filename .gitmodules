@@ -1,0 +1,3 @@
+[submodule "front/vendor/react-dotgame"]
+	path = front/vendor/react-dotgame
+	url = https://github.com/takuma0403/react-dotgame.git

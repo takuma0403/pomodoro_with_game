@@ -11,14 +11,16 @@
 ## 環境構築手順
   
 ### 前提
-  1. nodeJSのバージョンが21以上であること
+  1. nodeJSのバージョンが26以上であること
   2. 開発OSがubuntuであること（windos, macでの開発動作未確認）
   
 ### 構築手順
   frontend
 
   1. リポジトリのクローン  
-    <pre> ``` git clone git@github.com:takuma0403/pomodoro_with_game.git ``` </pre>
+    <pre> ``` git clone --recurse-submodules git@github.com:takuma0403/pomodoro_with_game.git ``` </pre>
+     クローン済みの場合は、サブモジュール（react-dotgame）を取得する  
+    <pre> ``` git submodule update --init ``` </pre>
   2. ディレクトリ移動  
     <pre> ``` cd front ``` </pre>
   3. node_modules 構築  

@@ -1,11 +1,16 @@
 :root {
+  /* ページで使う3色。変更するときは utils/theme.ts も合わせる */
+  --color-background: #242424;
+  --color-accent: rgb(77, 219, 0);
+  --color-text: #ffffff;
+
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color-scheme: dark;
+  color: var(--color-text);
+  background-color: var(--color-background);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -23,11 +28,13 @@ body {
 }
 
 h1{
+  margin: 0 0 16px;
   font-size: 48px;
   min-height: 60px;
 }
 
 h2{
+  margin: 0;
   font-size: 12px;
   min-height: 36px;
 }

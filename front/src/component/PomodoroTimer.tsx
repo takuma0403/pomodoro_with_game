@@ -148,7 +148,7 @@ export const PomodoroTimer = forwardRef<
     };
 
     return (
-      <div style={{ textAlign: "center", marginTop: "2rem" }}>
+      <div style={{ textAlign: "center", marginTop: "1rem" }}>
         <h1>
           {formatTime(
             phase === "work-before"
